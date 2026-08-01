@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VentaniYA! Soluciones Digitales // Orden de Publicidad y Certificado</title>
+    <style>
+        :root {
+            --bg-dark: #0f141d;
+            --panel-bg: #161d2a;
+            --neon-green: #00e699;
+            --neon-amber: #f4a261;
+            --text-main: #f0f4f8;
+            --border-color: #2a3a54;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .contenedor-principal {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--panel-bg);
+            border: 2px solid var(--neon-green);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 0 25px rgba(0, 230, 153, 0.15);
+            text-align: left;
+        }
+        .header-imprenta {
+            border-bottom: 2px dashed var(--neon-amber);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .marca-oficial h2 {
+            color: var(--neon-green);
+            margin: 0 0 5px 0;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+        .marca-oficial p {
+            margin: 2px 0;
+            font-size: 0.85rem;
+            color: #b0c4de;
+        }
+        .datos-fiscales-impresos {
+            text-align: right;
+            font-size: 0.8rem;
+            color: var(--neon-amber);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        .servicios-barra {
+            font-size: 0.75rem;
+            color: #8fa3bc;
+            background: #0b0f17;
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 0.5px;
+            border: 1px solid var(--border-color);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .form-grupo {
+            margin-bottom: 15px;
+        }
+        .form-grupo.full {
+            grid-column: span 2;
+        }
+        .form-grupo label {
+            display: block;
+            color: var(--neon-amber);
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+        }
+        .form-grupo input, .form-grupo select, .form-grupo textarea {
+            width: 100%;
+            padding: 10px;
+            background: #0b0f17;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-family: inherit;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 0.9rem;
+        }
+        .form-grupo input:focus, .form-grupo textarea:focus {
+            border-color: var(--neon-green);
+            outline: none;
+        }
+        .seccion-titulo {
+            color: var(--neon-green);
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            margin: 20px 0 15px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .botones-contenedor {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        button {
+            background: transparent;
+            border: 2px solid;
+            padding: 12px 22px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+        .btn-generar {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+        .btn-generar:hover {
+            background: var(--neon-green);
+            color: var(--bg-dark);
+            box-shadow: 0 0 12px var(--neon-green);
+        }
+        .btn-descarga {
+            border-color: #ff4d6d;
+            color: #ff4d6d;
+            display: none;
+        }
+        .btn-descarga:hover {
+            background: #ff4d6d;
+            color: var(--bg-dark);
+            box-shadow: 0 0 12px #ff4d6d;
+        }
+        .canvas-wrapper {
+            margin-top: 25px;
+            text-align: center;
+        }
+        canvas {
+            max-width: 100%;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            display: none;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-principal">
+        <!-- CABECERA TIPO BOLETA DE IMPRENTA -->
+        <div class="header-imprenta">
+            <div class="marca-oficial">
+                <h2>VENTANIYA! SOLUCIONES DIGITALES</h2>
+                <p><strong>Comprobante de Pago Oficial para el Auspiciante</strong></p>
+                <p>25 de Mayo 4120 // Mar del Plata (7600)</p>
+            </div>
+            <div class="datos-fiscales-impresos">
+                <span>COMPROBANTE N°: <strong id="nroComprobante">VYA-2026-0801</strong></span><br>
+                <span>ESTACIÓN: VENTANIYA 1001-SAT</span>
+            </div>
+        </div>
+
+        <div class="servicios-barra">
+            [ SERVICIOS: Banco de Tiempo // Estampiya! // Línea de Tiempo // Fechadores // Tiketeras ]
+        </div>
+
+        <!-- FORMULARIO DE CARGA -->
+        <div class="form-grid">
+            <div class="form-grupo">
+                <label for="subirImagen">Pieza Gráfica / Estampiya Base (Opcional):</label>
+                <input type="file" id="subirImagen" accept="image/*">
+            </div>
+            <div class="form-grupo">
+                <label for="clienteAuspiciante">Nombre del Cliente / Auspiciante:</label>
+                <input type="text" id="clienteAuspiciante" placeholder="Ej: Estudio Jurídico / Taller Gráfico">
+            </div>
+
+            <div class="form-grupo full">
+                <label for="detalleEspacio">Concepto / Detalle del Contrato (Espacio Publicitario):</label>
+                <input type="text" id="detalleEspacio" value="Página Colección 10 Estampiya! x Total Contrato $ 000000">
+            </div>
+
+            <div class="form-grupo">
+                <label for="montoAbonado">Importe Abonado en el Momento:</label>
+                <input type="text" id="montoAbonado" placeholder="Ej: $ 50.000,00">
+            </div>
+            <div class="form-grupo">
+                <label for="montoPendiente">Saldo Pendiente / Falta Pagar:</label>
+                <input type="text" id="montoPendiente" placeholder="Ej: $ 25.000,00">
+            </div>
+
+            <div class="form-grupo full">
+                <label for="observaciones">Observaciones / Cláusula de Emisión:</label>
+                <textarea id="observaciones" rows="2">Certificado de adjudicación bajo protocolo de Banco de Tiempo y Línea de Tiempo oficial.</textarea>
+            </div>
+        </div>
+
+        <div class="botones-contenedor">
+            <button class="btn-generar" onclick="generarComprobanteBoleta()">[ 🖨️ EMITIR Y GENERAR COMPROBANTE ]</button>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="canvasBoleta"></canvas>
+        </div>
+
+        <div class="botones-contenedor">
+            <button id="btnDescargar" class="btn-descarga" onclick="descargarBoleta()">[ 💾 DESCARGAR COMPROBANTE CERTIFICADO ]</button>
+        </div>
+    </div>
+
+    <script>
+        const inputImagen = document.getElementById('subirImagen');
+        const canvas = document.getElementById('canvasBoleta');
+        const ctx = canvas.getContext('2d');
+        const btnDescargar = document.getElementById('btnDescargar');
+        let imagenBase = new Image();
+        let tieneImagenCargada = false;
+
+        // Generar número aleatorio de comprobante al cargar
+        document.getElementById('nroComprobante').innerText = "VYA-" + Math.floor(100000 + Math.random() * 900000);
+
+        inputImagen.addEventListener('change', function(e) {
+            const archivo = e.target.files[0];
+            if (archivo) {
+                const lector = new FileReader();
+                lector.onload = function(evento) {
+                    imagenBase.src = evento.target.result;
+                    imagenBase.onload = function() {
+                        tieneImagenCargada = true;
+                    }
+                }
+                lector.readAsDataURL(archivo);
+            }
+        });
+
+        function generarHashSeguridad() {
+            const chars = "ABCDEF0123456789";
+            let hash = "HASH-SEC-0x";
+            for(let i=0; i<16; i++) {
+                hash += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return hash;
+        }
+
+        function generarComprobanteBoleta() {
+            const cliente = document.getElementById('clienteAuspiciante').value.trim() || "AUSPICIANTE GENERAL";
+            const detalle = document.getElementById('detalleEspacio').value.trim() || "Página Colección 10 Estampiya!";
+            const abonado = document.getElementById('montoAbonado').value.trim() || "$ 0,00";
+            const pendiente = document.getElementById('montoPendiente').value.trim() || "$ 0,00";
+            const observaciones = document.getElementById('observaciones').value.trim();
+            const nroComp = document.getElementById('nroComprobante').innerText;
+
+            // Dimensiones estilo boleta de imprenta vertical/cuadrada robusta
+            const anchoCanvas = 800;
+            let altoCanvas = 1000;
+            
+            if (tieneImagenCargada) {
+                // Si hay imagen, ajustamos el canvas en base a la proporción de la imagen más el cuerpo de texto fijo
+                altoCanvas = 1100 + Math.floor(imagenBase.naturalHeight * (720 / imagenBase.naturalWidth));
+            }
+
+            canvas.width = anchoCanvas;
+            canvas.height = altoCanvas;
+
+            // Fondo estilo papel de imprenta digital retro (blanco/marfil claro)
+            ctx.fillStyle = "#fcfaf7";
+            ctx.fillRect(0, 0, anchoCanvas, altoCanvas);
+
+            // Marco exterior doble estilo boleta antigua
+            ctx.strokeStyle = "#161d2a";
+            ctx.lineWidth = 6;
+            ctx.strokeRect(20, 20, anchoCanvas - 40, altoCanvas - 40);
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(28, 28, anchoCanvas - 56, altoCanvas - 56);
+
+            let cursorY = 60;
+
+            // ENCABEZADO EMPRESA
+            ctx.fillStyle = "#161d2a";
+            ctx.font = "bold 22px 'Courier New', monospace";
+            ctx.fillText("VENTANIYA! SOLUCIONES DIGITALES", 50, cursorY);
+            
+            ctx.font = "bold 13px 'Courier New', monospace";
+            ctx.fillStyle = "#2a3a54";
+            ctx.fillText(`COMPROBANTE N°: ${nroComp}`, 520, cursorY);
+            cursorY += 25;
+
+            ctx.font = "12px 'Courier New', monospace";
+            ctx.fillStyle = "#444";
+            ctx.fillText("Comprobante de Pago Oficial para el Auspiciante", 50, cursorY);
+            ctx.fillText("Estación: VentaniYA 1001-SAT", 520, cursorY);
+            cursorY += 20;
+
+            ctx.fillText("25 de Mayo 4120 // Mar del Plata (7600)", 50, cursorY);
+            cursorY += 15;
+
+            // Línea divisoria imprenta
+            ctx.strokeStyle = "#2a3a54";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(50, cursorY);
+            ctx.lineTo(anchoCanvas - 50, cursorY);
+            ctx.stroke();
+            cursorY += 20;
+
+            // BARRA DE SERVICIOS
+            ctx.fillStyle = "#e9edf2";
+            ctx.fillRect(50, cursorY, anchoCanvas - 100, 30);
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.strokeRect(50, cursorY, anchoCanvas - 100, 30);
+            
+            ctx.fillStyle = "#334155";
+            ctx.font = "bold 11px 'Courier New', monospace";
+            ctx.fillText(" [ BANCO DE TIEMPO // ESTAMPIYA! // LINEA DE TIEMPO // FECHADORES // TIKETERAS ] ", 70, cursorY + 20);
+            cursorY += 50;
+
+            // SI HAY IMAGEN CARGADA, SE DIBUJA ACÁ
+            if (tieneImagenCargada) {
+                const imgW = 700;
+                const imgH = Math.floor(imagenBase.naturalHeight * (imgW / imagenBase.naturalWidth));
+                ctx.drawImage(imagenBase, 50, cursorY, imgW, imgH);
+                
+                // Marco sutil para la estampa/imagen
+                ctx.strokeStyle = "#888";
+                ctx.lineWidth = 1;
+                ctx.strokeRect(50, cursorY, imgW, imgH);
+                
+                cursorY += imgH + 25;
+            }
+
+            // DATOS DEL CLIENTE Y CONCEPTO (BLOQUE TIPO FACTURA/BOLETA)
+            ctx.fillStyle = "#161d2a";
+            ctx.font = "bold 14px 'Courier New', monospace";
+            ctx.fillText(`AUSPIANTE / CLIENTE: ${cliente.toUpperCase()}`, 50, cursorY);
+            cursorY += 30;
+
+            // Cuadro de detalle del contrato
+            ctx.fillStyle = "#f1f5f9";
+            ctx.fillRect(50, cursorY, anchoCanvas - 100, 110);
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.strokeRect(50, cursorY, anchoCanvas - 100, 110);
+
+            let boxY = cursorY + 25;
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "bold 13px 'Courier New', monospace";
+            ctx.fillText("CONCEPTO / DETALLE DEL ESPACIO:", 70, boxY);
+            boxY += 25;
+            ctx.font = "13px 'Courier New', monospace";
+            ctx.fillStyle = "#1e293b";
+            ctx.fillText(`> ${detalle}`, 70, boxY);
+            boxY += 30;
+            ctx.font = "bold 12px 'Courier New', monospace";
+            ctx.fillStyle = "#b91c1c";
+            ctx.fillText(`ABONADO EN EL MOMENTO: ${abonado}   |   SALDO PENDIENTE: ${pendiente}`, 70, boxY);
+
+            cursorY += 135;
+
+            // FECHA, HORA Y HASH DE SEGURIDAD
+            const ahora = new Date();
+            const fechaEmision = ahora.toLocaleDateString();
+            const horaEmision = ahora.toLocaleTimeString();
+            const hashSeguridad = generarHashSeguridad();
+
+            ctx.fillStyle = "#475569";
+            ctx.font = "11px 'Courier New', monospace";
+            ctx.fillText(`FECHA DE EMISIÓN: ${fechaEmision} [${horaEmision}]`, 50, cursorY);
+            cursorY += 18;
+            ctx.fillText(`SELLO CRIPTOGRÁFICO / HASH: ${hashSeguridad}`, 50, cursorY);
+            cursorY += 18;
+            ctx.fillText(`OBSERVACIONES: ${observaciones}`, 50, cursorY);
+            cursorY += 35;
+
+            // PIE DE PÁGINA / SELLO OFICIAL
+            ctx.strokeStyle = "#161d2a";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(50, cursorY);
+            ctx.lineTo(anchoCanvas - 50, cursorY);
+            ctx.stroke();
+            cursorY += 25;
+
+            ctx.fillStyle = "#161d2a";
+            ctx.font = "bold 12px 'Courier New', monospace";
+            ctx.fillText("ESTACIÓN ESPACIAL PÚBLICA VENTANIYA 1001-SAT", 50, cursorY);
+            ctx.fillText("ORIGINAL - ARCHIVO DE CONTROL", 500, cursorY);
+
+            btnDescargar.style.display = 'block';
+            canvas.style.display = 'block';
+            canvas.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function descargarBoleta() {
+            const enlace = document.createElement('a');
+            enlace.download = 'comprobante-ventaniya-oficial.png';
+            enlace.href = canvas.toDataURL('image/png');
+            enlace.click();
+        }
+    </script>
+</body>
+</html>
